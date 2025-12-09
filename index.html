@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sudanese Community · Newcastle – 18+ Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="A safe, social and supportive hub for Sudanese adults (18+) in Newcastle – events, networking, culture, career support and more."
+  />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0b1120;
+      --accent: #facc15;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* If you upload a logo file to GitHub called "logo.png", uncomment this: */
+    /* .logo-circle {
+      padding: 0;
+    }
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    } */
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-text-small {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .brand-text-main {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .badge-accent {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.1);
+      color: #fefce8;
+      font-weight: 600;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .hero,
+    .form-card {
+      padding: 20px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #020617;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-title-top {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-title-main {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .hero-title-sub {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hero-contacts a {
+      font-size: 13px;
+      text-decoration: none;
+      color: #f9fafb;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-contacts a:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-sections {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .pill-sections {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pill {
+      padding: 9px 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .pill-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .pill-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .note-18 {
+      font-size: 11px;
+      color: #fef3c7;
+      background: rgba(250, 204, 21, 0.08);
+      border-radius: 10px;
+      border: 1px dashed rgba(250, 204, 21, 0.5);
+      padding: 8px 9px;
+      margin-top: 4px;
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      margin-top: 6px;
+      width: 100%;
+      border: none;
+      outline: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #111827;
+    }
+
+    .after-text {
+      font-size: 11px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .prepared-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(22, 163, 74, 0.16);
+      font-size: 12px;
+      color: #bbf7d0;
+    }
+
+    .prepared-banner.visible {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="logo-circle">
+          <!-- To use a real logo: upload "logo.png" to the repo and replace SC with:
+          <img src="logo.png" alt="Sudanese Community Newcastle Logo" />
+          -->
+          SC
+        </div>
+        <div class="brand-text">
+          <div class="brand-text-small">Sudanese Community · Newcastle</div>
+          <div class="brand-text-main">Newcastle – 18+ Hub</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="preparedBanner" class="prepared-banner">
+      Your message has been prepared. Please press <strong>Send</strong> in your email app to complete your sign-up.
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="badge-row">
+          <div class="badge">Community</div>
+          <div class="badge badge-accent">Ages 18+ only</div>
+        </div>
+
+        <div class="hero-title-top">Newcastle – Adult Community Hub</div>
+        <div class="hero-title-main">A safe space for Sudanese adults to connect and grow.</div>
+        <div class="hero-title-sub">Events · Culture · Networking · Real support</div>
+
+        <p class="hero-desc">
+          This hub is for Sudanese <strong>18+</strong> in Newcastle who want community,
+          conversation and opportunities. Join us for social meetups, culture nights, sport,
+          careers support and more – in a respectful, adult-only environment.
+        </p>
+
+        <div class="hero-contacts">
+          <a href="tel:+447824387706">📞 Call / WhatsApp</a>
+          <a href="mailto:dr.ash@ukplatinumservices.com">✉️ Email Us</a>
+        </div>
+
+        <div class="pill-sections">
+          <div class="pill">
+            <div class="pill-title">Connect</div>
+            <div class="pill-text">
+              Meet Sudanese adults in Newcastle, build friendships and real support.
+            </div>
+          </div>
+          <div class="pill">
+            <div class="pill-title">Culture</div>
+            <div class="pill-text">
+              Share food, language, stories, music and traditions together.
+            </div>
+          </div>
+          <div class="pill">
+            <div class="pill-title">Opportunities</div>
+            <div class="pill-text">
+              Get info on study, work, volunteering and ways to grow.
+            </div>
+          </div>
+        </div>
+
+        <p class="note-18">
+          🔞 <strong>18+ only:</strong> This community is strictly for adults aged 18 and over.
+          If you are under 18, please do not fill in the form.
+        </p>
+      </section>
+
+      <section class="form-card">
+        <h2 class="form-title">Join the 18+ Community</h2>
+        <p class="form-subtitle">
+          Fill in your details below. When you click “Send &amp; Join”, your email app will open
+          with everything ready – just press <strong>Send</strong>.
+        </p>
+
+        <form id="joinForm">
+          <div>
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your full name" required />
+          </div>
+
+          <div>
+            <label for="age">Age (must be 18+)</label>
+            <input id="age" name="age" type="number" min="18" placeholder="18" required />
+          </div>
+
+          <div>
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div>
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" type="tel" placeholder="+44…" />
+          </div>
+
+          <div>
+            <label for="area">Area in Newcastle</label>
+            <input id="area" name="area" type="text" placeholder="e.g. Fenham, Heaton, Elswick…" />
+          </div>
+
+          <div>
+            <label for="interests">What are you interested in?</label>
+            <textarea id="interests" name="interests" placeholder="Events, sports, culture, careers…"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Send &amp; Join</button>
+
+          <p class="after-text">
+            After clicking the button, an email will open with your details. Check it and press
+            <strong>Send</strong>.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        Contact: ✉️
+        <a href="mailto:dr.ash@ukplatinumservices.com">dr.ash@ukplatinumservices.com</a> · 📞
+        <a href="tel:+447824387706">+44 7824 387706</a>
+      </div>
+      <div>Sudanese Community · Newcastle – 18+ Hub</div>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("joinForm");
+    const preparedBanner = document.getElementById("preparedBanner");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const age = document.getElementById("age").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const area = document.getElementById("area").value.trim();
+      const interests = document.getElementById("interests").value.trim();
+
+      const subject = `New 18+ signup – Sudanese Community Newcastle (${name || "No name"})`;
+
+      const bodyLines = [
+        "New 18+ community sign-up details:",
+        "",
+        `Name: ${name || "-"}`,
+        `Age: ${age || "-"}`,
+        `Email: ${email || "-"}`,
+        `Phone / WhatsApp: ${phone || "-"}`,
+        `Area in Newcastle: ${area || "-"}`,
+        "",
+        "Interests / what they’d like to join:",
+        interests || "-",
+        "",
+        "Submitted from the Sudanese Community Newcastle 18+ webpage."
+      ];
+
+      const body = encodeURIComponent(bodyLines.join("\\n"));
+      const mailtoLink =
+        "mailto:dr.ash@ukplatinumservices.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        body;
+
+      preparedBanner.classList.add("visible");
+      window.location.href = mailtoLink;
+    });
+  </script>
+</body>
+</html>
